@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Note: do NOT ignore data/ - the index.pkl must ship to Vercel

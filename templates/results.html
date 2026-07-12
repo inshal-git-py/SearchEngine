@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ query }} - Pink Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="results">
+    <header class="results-header">
+        <a href="/" class="logo small">
+            <span class="logo-pink">Pink</span><span class="logo-white">Search</span><span class="logo-dot">.</span>
+        </a>
+        <form action="/search" method="get" class="search-form small" autocomplete="off">
+            <input type="text" name="q" value="{{ query }}" required>
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <main class="results-main">
+        <p class="stats">
+            {{ total }} result{{ '' if total == 1 else 's' }} - took {{ elapsed }} seconds
+        </p>
+
+        {% if suggestion %}
+        <p class="suggestion">
+            Did you mean
+            <a href="{{ url_for('search', q=suggestion) }}">{{ suggestion }}</a>?
+        </p>
+        {% endif %}
+
+        {% if results %}
+            {% for r in results %}
+                <article class="result">
+                    <a href="{{ r.url }}" target="_blank" rel="noopener" class="result-url">{{ r.url }}</a>
+                    <a href="{{ r.url }}" target="_blank" rel="noopener" class="result-title">{{ r.title }}</a>
+                    <p class="result-snippet">{{ r.snippet | safe }}</p>
+                    <p class="result-meta">BM25 score: <span>{{ r.score }}</span></p>
+                </article>
+            {% endfor %}
+        {% else %}
+            <div class="no-results">
+                <h2>No matches for <em>"{{ query }}"</em></h2>
+                <p>Try a broader keyword, or check the suggestions below.</p>
+                <ul class="suggestion-list">
+                    <li><a href="{{ url_for('search', q='machine learning') }}">machine learning</a></li>
+                    <li><a href="{{ url_for('search', q='coffee OR tea') }}">coffee OR tea</a></li>
+                    <li><a href="{{ url_for('search', q='\"black hole\"') }}">"black hole"</a></li>
+                    <li><a href="{{ url_for('search', q='cricket') }}">cricket</a></li>
+                </ul>
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>

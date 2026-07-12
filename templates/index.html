@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home">
+    <div class="bg-glow"></div>
+
+    <main class="home-card">
+        <h1 class="logo">
+            <span class="logo-pink">Pink</span><span class="logo-white">Search</span>
+            <span class="logo-dot">.</span>
+        </h1>
+        <p class="tagline">
+            A Search engine created by <strong>Inshal Adil</strong> -
+            <strong>F23607038</strong> for NLP Assignment
+        </p>
+
+        <form action="/search" method="get" class="search-form" autocomplete="off">
+            <input type="text" name="q" autofocus required
+                   placeholder='Try: "machine learning", coffee OR tea, lahore'>
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="hint-row">
+            <span class="hint-pill">"phrase queries"</span>
+            <span class="hint-pill">AND / OR / NOT</span>
+            <span class="hint-pill">spell correction</span>
+            <span class="hint-pill">BM25 ranking</span>
+        </div>
+
+    </main>
+</body>
+</html>
